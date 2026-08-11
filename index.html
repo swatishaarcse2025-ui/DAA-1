@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Interpolation Search vs Binary Search</title>
+
+    <style>
+        /* ==============================
+           CSS - PAGE DESIGN
+           ============================== */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7f5;
+            color: #222;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            background: #176b3a;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        h2 {
+            color: #176b3a;
+            margin-bottom: 15px;
+        }
+
+        .input-section {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input {
+            padding: 10px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+            font-size: 16px;
+            width: 150px;
+        }
+
+        button {
+            padding: 11px 20px;
+            border: none;
+            border-radius: 5px;
+            background: #176b3a;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0e4f2a;
+        }
+
+        .result {
+            margin-top: 20px;
+            background: #eef7f0;
+            padding: 15px;
+            border-left: 5px solid #176b3a;
+            border-radius: 5px;
+        }
+
+        .array-display {
+            background: #f1f1f1;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            overflow-x: auto;
+            font-family: monospace;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th {
+            background: #176b3a;
+            color: white;
+            padding: 12px;
+        }
+
+        td {
+            padding: 11px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:nth-child(even) {
+            background: #f2f7f3;
+        }
+
+        .highlight {
+            font-weight: bold;
+            color: #176b3a;
+        }
+
+        .description {
+            line-height: 1.7;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ==============================
+         HTML - TITLE
+         ============================== -->
+
+    <h1>Interpolation Search vs Binary Search</h1>
+
+
+    <!-- ==============================
+         PROBLEM DESCRIPTION
+         ============================== -->
+
+    <div class="card">
+
+        <h2>Problem Statement</h2>
+
+        <p class="description">
+            Given a sorted array of uniformly distributed integers,
+            implement Interpolation Search to find the position of a
+            target element. Compare its performance with Binary Search
+            for different dataset sizes such as
+            1000, 5000, 10000, 50000 and 100000 elements.
+        </p>
+
+    </div>
+
+
+    <!-- ==============================
+         SEARCH SECTION
+         ============================== -->
+
+    <div class="card">
+
+        <h2>Search for an Element</h2>
+
+        <div class="input-section">
+
+            <label for="target">Target:</label>
+
+            <input
+                type="number"
+                id="target"
+                value="35"
+            >
+
+            <button onclick="performSearch()">
+                Search
+            </button>
+
+        </div>
+
+        <div id="arrayDisplay" class="array-display"></div>
+
+        <div id="searchResult" class="result">
+            Click Search to find the target.
+        </div>
+
+    </div>
+
+
+    <!-- ==============================
+         PERFORMANCE SECTION
+         ============================== -->
+
+    <div class="card">
+
+        <h2>Performance Comparison</h2>
+
+        <button onclick="runComparison()">
+            Run Performance Test
+        </button>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Size</th>
+                    <th>IS Time (ms)</th>
+                    <th>BS Time (ms)</th>
+                    <th>IS Comparisons</th>
+                    <th>BS Comparisons</th>
+                </tr>
+            </thead>
+
+            <tbody id="performanceTable">
+                <tr>
+                    <td colspan="5">
+                        Click "Run Performance Test"
+                    </td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- ==============================
+         CONCLUSION
+         ============================== -->
+
+    <div class="card">
+
+        <h2>Conclusion</h2>
+
+        <p class="description">
+            Interpolation Search estimates the probable position of
+            the target using the values of the elements. Therefore,
+            for uniformly distributed data, it can perform very
+            efficiently and has an average time complexity of
+            <span class="highlight">O(log log n)</span>.
+        </p>
+
+        <br>
+
+        <p class="description">
+            Binary Search repeatedly divides the search range into
+            two halves and has a time complexity of
+            <span class="highlight">O(log n)</span>.
+        </p>
+
+        <br>
+
+        <p class="description">
+            Hence, Interpolation Search can outperform Binary Search
+            when the data is sorted and uniformly distributed.
+        </p>
+
+    </div>
+
+
+    <div class="footer">
+        DAA Lab | Interpolation Search vs Binary Search
+    </div>
+
+</div>
+
+
+<script>
+
+    /* ==========================================
+       JAVASCRIPT
+       INTERPOLATION SEARCH
+       ========================================== */
+
+    function interpolationSearch(arr, target) {
+
+        let low = 0;
+        let high = arr.length - 1;
+
+        let comparisons = 0;
+
+        while (
+            low <= high &&
+            target >= arr[low] &&
+            target <= arr[high]
+        ) {
+
+            comparisons++;
+
+            // Avoid division by zero
+            if (arr[low] === arr[high]) {
+
+                if (arr[low] === target) {
+                    return {
+                        index: low,
+                        comparisons: comparisons
+                    };
+                }
+
+                return {
+                    index: -1,
+                    comparisons: comparisons
+                };
+            }
+
+            /*
+             * Interpolation formula:
+             *
+             * position =
+             * low + ((target - arr[low]) * (high - low))
+             *       / (arr[high] - arr[low])
+             */
+
+            let position =
+                low +
+                Math.floor(
+                    ((target - arr[low]) * (high - low)) /
+                    (arr[high] - arr[low])
+                );
+
+            comparisons++;
+
+            if (arr[position] === target) {
+
+                return {
+                    index: position,
+                    comparisons: comparisons
+                };
+
+            }
+
+            if (arr[position] < target) {
+
+                low = position + 1;
+
+            } else {
+
+                high = position - 1;
+
+            }
+        }
+
+        return {
+            index: -1,
+            comparisons: comparisons
+        };
+    }
+
+
+    /* ==========================================
+       BINARY SEARCH
+       ========================================== */
+
+    function binarySearch(arr, target) {
+
+        let low = 0;
+        let high = arr.length - 1;
+
+        let comparisons = 0;
+
+        while (low <= high) {
+
+            let mid =
+                Math.floor((low + high) / 2);
+
+            comparisons++;
+
+            if (arr[mid] === target) {
+
+                return {
+                    index: mid,
+                    comparisons: comparisons
+                };
+
+            }
+
+            if (arr[mid] < target) {
+
+                low = mid + 1;
+
+            } else {
+
+                high = mid - 1;
+
+            }
+        }
+
+        return {
+            index: -1,
+            comparisons: comparisons
+        };
+    }
+
+
+    /* ==========================================
+       CREATE UNIFORMLY DISTRIBUTED ARRAY
+       ========================================== */
+
+    function createArray(size) {
+
+        let arr = [];
+
+        /*
+         * Uniformly distributed integers.
+         *
+         * Difference between consecutive
+         * elements is constant.
+         */
+
+        let start = 2;
+        let gap = 1;
+
+        for (let i = 0; i < size; i++) {
+
+            arr.push(start + i * gap);
+
+        }
+
+        return arr;
+    }
+
+
+    /* ==========================================
+       SEARCH DEMONSTRATION
+       ========================================== */
+
+    function performSearch() {
+
+        /*
+         * Small sample array similar to
+         * the given output.
+         */
+
+        let arr = [
+            2, 5, 10, 15, 23,
+            35, 48, 60, 75,
+            90, 105, 120
+        ];
+
+        let target =
+            Number(document.getElementById("target").value);
+
+
+        // Display array
+
+        document.getElementById("arrayDisplay").innerHTML =
+            "<strong>Array:</strong> [" +
+            arr.join(", ") +
+            "]";
+
+
+        // Run Interpolation Search
+
+        let interpolationResult =
+            interpolationSearch(arr, target);
+
+
+        // Run Binary Search
+
+        let binaryResult =
+            binarySearch(arr, target);
+
+
+        // Display results
+
+        let resultBox =
+            document.getElementById("searchResult");
+
+
+        if (interpolationResult.index !== -1) {
+
+            resultBox.innerHTML =
+
+                "<strong>Searching for:</strong> " +
+                target +
+                "<br><br>" +
+
+                "<strong>Interpolation Search:</strong> " +
+                "Found at index " +
+                interpolationResult.index +
+                ", Comparisons: " +
+                interpolationResult.comparisons +
+
+                "<br><br>" +
+
+                "<strong>Binary Search:</strong> " +
+                "Found at index " +
+                binaryResult.index +
+                ", Comparisons: " +
+                binaryResult.comparisons;
+
+        } else {
+
+            resultBox.innerHTML =
+
+                "<strong>Searching for:</strong> " +
+                target +
+                "<br><br>" +
+
+                "<strong>Element not found.</strong>" +
+
+                "<br><br>" +
+
+                "Interpolation Search Comparisons: " +
+                interpolationResult.comparisons +
+
+                "<br>" +
+
+                "Binary Search Comparisons: " +
+                binaryResult.comparisons;
+        }
+
+    }
+
+
+    /* ==========================================
+       PERFORMANCE COMPARISON
+       ========================================== */
+
+    function runComparison() {
+
+        let sizes = [
+            1000,
+            5000,
+            10000,
+            50000,
+            100000
+        ];
+
+
+        let table =
+            document.getElementById("performanceTable");
+
+        table.innerHTML = "";
+
+
+        sizes.forEach(function(size) {
+
+            /*
+             * Generate sorted uniformly
+             * distributed array.
+             */
+
+            let arr = createArray(size);
+
+
+            /*
+             * Select an element near the middle.
+             */
+
+            let target =
+                arr[Math.floor(size / 2)];
+
+
+            /* ==========================
+               INTERPOLATION SEARCH
+               ========================== */
+
+            let startIS =
+                performance.now();
+
+            let interpolationResult =
+                interpolationSearch(arr, target);
+
+            let endIS =
+                performance.now();
+
+
+            let interpolationTime =
+                endIS - startIS;
+
+
+            /* ==========================
+               BINARY SEARCH
+               ========================== */
+
+            let startBS =
+                performance.now();
+
+            let binaryResult =
+                binarySearch(arr, target);
+
+            let endBS =
+                performance.now();
+
+
+            let binaryTime =
+                endBS - startBS;
+
+
+            /*
+             * Create table row
+             */
+
+            let row =
+                document.createElement("tr");
+
+
+            row.innerHTML =
+
+                "<td>" +
+                size +
+                "</td>" +
+
+                "<td>" +
+                interpolationTime.toFixed(4) +
+                "</td>" +
+
+                "<td>" +
+                binaryTime.toFixed(4) +
+                "</td>" +
+
+                "<td>" +
+                interpolationResult.comparisons +
+                "</td>" +
+
+                "<td>" +
+                binaryResult.comparisons +
+                "</td>";
+
+
+            table.appendChild(row);
+
+        });
+
+    }
+
+
+    /* ==========================================
+       RUN SEARCH AUTOMATICALLY WHEN PAGE LOADS
+       ========================================== */
+
+    window.onload = function() {
+
+        performSearch();
+
+    };
+
+</script>
+
+</body>
+</html>
